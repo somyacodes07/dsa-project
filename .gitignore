@@ -1,0 +1,15 @@
+# Compiled object files
+*.o
+
+# Executable
+ExamGuard
+
+# OS files
+.DS_Store
+
+# IDE files
+.vscode/
+.idea/
+
+# Build artifacts
+*.dSYM/

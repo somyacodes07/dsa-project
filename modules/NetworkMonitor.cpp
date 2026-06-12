@@ -199,3 +199,75 @@ void NetworkMonitor::runDemo() {
     Display::printSuccess("Network Monitoring Module Demo Complete");
     Display::printDoubleSeparator();
 }
+
+void NetworkMonitor::runInteractive() {
+    Display::printHeader("MODULE 6: Student Network Monitoring (Graph)");
+    Display::printInfo("Interactive Mode — Build and analyze network graphs");
+    Display::printSeparator();
+
+    NetworkMonitor monitor;
+
+    monitor.addConnection("Student_A", "Proxy_1");
+    monitor.addConnection("Student_B", "Proxy_1");
+    monitor.addConnection("Student_C", "Exam_Server");
+    Display::printSuccess("Pre-loaded 3 connections into the network.");
+
+    int choice = 0;
+    std::string node1, node2;
+    int threshold;
+
+    while (true) {
+        std::cout << std::endl;
+        std::vector<std::string> options = {
+            "Add a connection between two nodes",
+            "Display network topology",
+            "Find connected components (BFS)",
+            "Detect suspicious clusters",
+            "Show network statistics",
+            "Back to Main Menu"
+        };
+        Display::printMenu("Network Monitor", options);
+        std::cout << "  Enter choice: ";
+        std::cin >> choice;
+
+        if (choice == 1) {
+            std::cin.ignore();
+            std::cout << "  Enter first node (e.g. Student_D): ";
+            std::getline(std::cin, node1);
+            std::cout << "  Enter second node (e.g. Proxy_2): ";
+            std::getline(std::cin, node2);
+            monitor.addConnection(node1, node2);
+            Display::printSuccess("Connected: " + node1 + " <-> " + node2);
+
+        } else if (choice == 2) {
+            monitor.displayNetwork();
+
+        } else if (choice == 3) {
+            std::vector<std::vector<std::string>> components = monitor.findConnectedComponents();
+            Display::printSubHeader("Connected Components (via BFS)");
+            for (int i = 0; i < (int)components.size(); i++) {
+                std::cout << "  Component " << (i + 1) << ": ";
+                for (int j = 0; j < (int)components[i].size(); j++) {
+                    std::cout << components[i][j];
+                    if (j < (int)components[i].size() - 1) std::cout << " <-> ";
+                }
+                std::cout << std::endl;
+            }
+
+        } else if (choice == 4) {
+            std::cout << "  Enter suspicious cluster size threshold: ";
+            std::cin >> threshold;
+            monitor.detectSuspiciousClusters(threshold);
+
+        } else if (choice == 5) {
+            Display::printInfo("Total nodes: " + std::to_string(monitor.getNodeCount()));
+            Display::printInfo("Total edges: " + std::to_string(monitor.getEdgeCount()));
+
+        } else if (choice == 6) {
+            break;
+
+        } else {
+            Display::printError("Invalid choice. Try again.");
+        }
+    }
+}

@@ -153,3 +153,73 @@ void GradingDistributor::runDemo() {
     Display::printSuccess("Grading Distributor Module Demo Complete");
     Display::printDoubleSeparator();
 }
+
+void GradingDistributor::runInteractive() {
+    Display::printHeader("MODULE 8: Smart Grading Distributor (Min-Heap)");
+    Display::printInfo("Interactive Mode — Register graders and assign exam workloads");
+    Display::printSeparator();
+
+    GradingDistributor distributor;
+
+    distributor.addGrader("Dr. Mehta", "GRD001");
+    distributor.addGrader("Prof. Iyer", "GRD002");
+    distributor.addGrader("Dr. Kapoor", "GRD003");
+    Display::printSuccess("Pre-loaded 3 graders into the min-heap.");
+
+    int choice = 0;
+    std::string name, id, examId, studentName;
+
+    while (true) {
+        std::cout << std::endl;
+        std::vector<std::string> options = {
+            "Register a new grader",
+            "Assign an exam to the least-busy grader",
+            "Display grader workload distribution",
+            "Display exam assignment history",
+            "Back to Main Menu"
+        };
+        Display::printMenu("Grading Distributor", options);
+        std::cout << "  Enter choice: ";
+        std::cin >> choice;
+
+        if (std::cin.fail()) {
+            std::cin.clear();
+            std::cin.ignore(10000, '\n');
+            Display::printError("Invalid choice.");
+            continue;
+        }
+        std::cin.ignore(10000, '\n');
+
+        if (choice == 1) {
+            std::cout << "  Enter Grader Name: ";
+            std::getline(std::cin, name);
+            std::cout << "  Enter Grader ID (e.g. GRD004): ";
+            std::getline(std::cin, id);
+            distributor.addGrader(name, id);
+            Display::printSuccess("Registered grader: " + name + " (" + id + ")");
+
+        } else if (choice == 2) {
+            if (distributor.getGraderCount() == 0) {
+                Display::printError("Cannot assign exams: No graders registered!");
+                continue;
+            }
+            std::cout << "  Enter Exam ID (e.g. EXAM101): ";
+            std::getline(std::cin, examId);
+            std::cout << "  Enter Student Name: ";
+            std::getline(std::cin, studentName);
+            distributor.assignExam(examId, studentName);
+
+        } else if (choice == 3) {
+            distributor.displayWorkload();
+
+        } else if (choice == 4) {
+            distributor.displayAssignmentLog();
+
+        } else if (choice == 5) {
+            break;
+
+        } else {
+            Display::printError("Invalid choice. Try again.");
+        }
+    }
+}

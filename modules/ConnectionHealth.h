@@ -20,6 +20,7 @@ public:
     int getServerCount();
 
     static void runDemo();
+    static void runInteractive();
 };
 
 #endif

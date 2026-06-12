@@ -21,6 +21,7 @@ public:
     int getGraderCount();
 
     static void runDemo();
+    static void runInteractive();
 };
 
 #endif

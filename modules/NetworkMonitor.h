@@ -25,6 +25,7 @@ public:
     int getEdgeCount();
 
     static void runDemo();
+    static void runInteractive();
 };
 
 #endif

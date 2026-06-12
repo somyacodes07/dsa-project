@@ -214,3 +214,85 @@ void ConnectionHealth::runDemo() {
     Display::printSuccess("Connection Health Module Demo Complete");
     Display::printDoubleSeparator();
 }
+
+void ConnectionHealth::runInteractive() {
+    Display::printHeader("MODULE 7: Connection Health Monitoring (Dijkstra)");
+    Display::printInfo("Interactive Mode — Build server network and find optimal routes");
+    Display::printSeparator();
+
+    ConnectionHealth healthMonitor;
+
+    healthMonitor.addServerLink("Gateway", "Auth_Server", 15);
+    healthMonitor.addServerLink("Gateway", "CDN", 30);
+    healthMonitor.addServerLink("Auth_Server", "Exam_Server", 25);
+    healthMonitor.addServerLink("CDN", "Exam_Server", 10);
+    healthMonitor.addServerLink("Exam_Server", "Database", 20);
+    Display::printSuccess("Pre-loaded 5 server links into the network.");
+
+    int choice = 0;
+    std::string server1, server2;
+    int latency, threshold;
+
+    while (true) {
+        std::cout << std::endl;
+        std::vector<std::string> options = {
+            "Add a server link with latency",
+            "Find shortest path (Dijkstra)",
+            "Display network topology",
+            "Detect unstable connections",
+            "Back to Main Menu"
+        };
+        Display::printMenu("Connection Health Monitor", options);
+        std::cout << "  Enter choice: ";
+        std::cin >> choice;
+
+        if (choice == 1) {
+            std::cin.ignore();
+            std::cout << "  Enter server 1 name: ";
+            std::getline(std::cin, server1);
+            std::cout << "  Enter server 2 name: ";
+            std::getline(std::cin, server2);
+            std::cout << "  Enter latency in ms: ";
+            std::cin >> latency;
+            healthMonitor.addServerLink(server1, server2, latency);
+            Display::printSuccess("Link: " + server1 + " <-> " + server2 + " [" + std::to_string(latency) + "ms]");
+
+        } else if (choice == 2) {
+            std::cin.ignore();
+            std::cout << "  Enter source server: ";
+            std::getline(std::cin, server1);
+            std::cout << "  Enter destination server: ";
+            std::getline(std::cin, server2);
+
+            std::pair<int, std::vector<std::string>> result = healthMonitor.findShortestPath(server1, server2);
+            int totalLatency = result.first;
+            std::vector<std::string> path = result.second;
+
+            if (totalLatency == -1) {
+                Display::printError("No path found between " + server1 + " and " + server2 + "!");
+            } else {
+                std::cout << "  Path: ";
+                for (int j = 0; j < (int)path.size(); j++) {
+                    std::cout << path[j];
+                    if (j < (int)path.size() - 1) std::cout << " -> ";
+                }
+                std::cout << std::endl;
+                Display::printSuccess("Total latency: " + std::to_string(totalLatency) + "ms");
+            }
+
+        } else if (choice == 3) {
+            healthMonitor.displayAllRoutes();
+
+        } else if (choice == 4) {
+            std::cout << "  Enter latency threshold (ms): ";
+            std::cin >> threshold;
+            healthMonitor.detectUnstableConnections(threshold);
+
+        } else if (choice == 5) {
+            break;
+
+        } else {
+            Display::printError("Invalid choice. Try again.");
+        }
+    }
+}

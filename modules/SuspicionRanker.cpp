@@ -152,3 +152,77 @@ void SuspicionRanker::runDemo() {
     Display::printSuccess("Suspicion Ranking Module Demo Complete");
     Display::printDoubleSeparator();
 }
+
+void SuspicionRanker::runInteractive() {
+    Display::printHeader("MODULE 5: Suspicion Ranking System (Max-Heap)");
+    Display::printInfo("Interactive Mode — Manage student suspicion scores");
+    Display::printSeparator();
+
+    SuspicionRanker ranker;
+
+    ranker.addSuspicionScore("STU001", "Aarav Sharma", 15);
+    ranker.addSuspicionScore("STU002", "Priya Patel", 5);
+    ranker.addSuspicionScore("STU003", "Rahul Kumar", 30);
+    ranker.addSuspicionScore("STU004", "Sneha Gupta", 10);
+    Display::printSuccess("Pre-loaded 4 students with initial suspicion scores.");
+
+    int choice = 0;
+    std::string id, name, reason;
+    int score;
+
+    while (true) {
+        std::cout << std::endl;
+        std::vector<std::string> options = {
+            "Add a student with suspicion score",
+            "Update suspicion score (add penalty)",
+            "Display suspicion ranking",
+            "Show most suspicious student",
+            "Back to Main Menu"
+        };
+        Display::printMenu("Suspicion Ranker", options);
+        std::cout << "  Enter choice: ";
+        std::cin >> choice;
+
+        if (choice == 1) {
+            std::cin.ignore();
+            std::cout << "  Enter Student ID (e.g. STU005): ";
+            std::getline(std::cin, id);
+            std::cout << "  Enter Student Name: ";
+            std::getline(std::cin, name);
+            std::cout << "  Enter initial suspicion score: ";
+            std::cin >> score;
+            ranker.addSuspicionScore(id, name, score);
+            Display::printSuccess("Added: " + name + " with score " + std::to_string(score));
+
+        } else if (choice == 2) {
+            std::cin.ignore();
+            std::cout << "  Enter Student ID to penalize: ";
+            std::getline(std::cin, id);
+            std::cout << "  Enter penalty points to add: ";
+            std::cin >> score;
+            std::cin.ignore();
+            std::cout << "  Enter reason (e.g. Tab switching, Banned word): ";
+            std::getline(std::cin, reason);
+            ranker.updateSuspicionScore(id, score, reason);
+
+        } else if (choice == 3) {
+            ranker.displayRanking();
+
+        } else if (choice == 4) {
+            if (ranker.getStudentCount() == 0) {
+                Display::printWarning("No students in the system.");
+            } else {
+                SuspicionEntry top = ranker.getMostSuspicious();
+                Display::printError("HIGHEST THREAT: " + top.studentName +
+                                   " (ID: " + top.studentId +
+                                   ") - Score: " + std::to_string(top.suspicionScore));
+            }
+
+        } else if (choice == 5) {
+            break;
+
+        } else {
+            Display::printError("Invalid choice. Try again.");
+        }
+    }
+}

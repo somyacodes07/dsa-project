@@ -117,3 +117,76 @@ void IdentityVerifier::runDemo() {
     Display::printSuccess("Identity Verification Module Demo Complete");
     Display::printDoubleSeparator();
 }
+
+void IdentityVerifier::runInteractive() {
+    Display::printHeader("MODULE 4: Student Identity Verification (Hash Map)");
+    Display::printInfo("Interactive Mode — Register and verify students");
+    Display::printSeparator();
+
+    IdentityVerifier verifier;
+
+    verifier.addStudent(Student("STU001", "Aarav Sharma", "REG2024001", "aarav@university.edu"));
+    verifier.addStudent(Student("STU002", "Priya Patel", "REG2024002", "priya@university.edu"));
+    verifier.addStudent(Student("STU003", "Rahul Kumar", "REG2024003", "rahul@university.edu"));
+    Display::printSuccess("Pre-loaded 3 students into the system.");
+
+    int choice = 0;
+    std::string id, name, regNum, email;
+
+    while (true) {
+        std::cout << std::endl;
+        std::vector<std::string> options = {
+            "Register a new student",
+            "Verify by Student ID",
+            "Verify by Registration Number",
+            "Display all students",
+            "Back to Main Menu"
+        };
+        Display::printMenu("Identity Verifier", options);
+        std::cout << "  Enter choice: ";
+        std::cin >> choice;
+
+        if (choice == 1) {
+            std::cin.ignore();
+            std::cout << "  Enter Student ID (e.g. STU004): ";
+            std::getline(std::cin, id);
+            std::cout << "  Enter Full Name: ";
+            std::getline(std::cin, name);
+            std::cout << "  Enter Registration Number (e.g. REG2024004): ";
+            std::getline(std::cin, regNum);
+            std::cout << "  Enter Email: ";
+            std::getline(std::cin, email);
+            verifier.addStudent(Student(id, name, regNum, email));
+            Display::printSuccess("Registered: " + name + " (" + id + " / " + regNum + ")");
+
+        } else if (choice == 2) {
+            std::cout << "  Enter Student ID to verify: ";
+            std::cin >> id;
+            if (verifier.verifyByStudentId(id)) {
+                Student student = verifier.getStudentById(id);
+                Display::printSuccess("VERIFIED: " + id + " -> " + student.name + " (" + student.registrationNumber + ")");
+            } else {
+                Display::printError("FAILED: " + id + " -> Student not found in system!");
+            }
+
+        } else if (choice == 3) {
+            std::cout << "  Enter Registration Number to verify: ";
+            std::cin >> regNum;
+            if (verifier.verifyByRegistration(regNum)) {
+                Student student = verifier.getStudentByRegistration(regNum);
+                Display::printSuccess("VERIFIED: " + regNum + " -> " + student.name + " (" + student.studentId + ")");
+            } else {
+                Display::printError("FAILED: " + regNum + " -> Registration not found in system!");
+            }
+
+        } else if (choice == 4) {
+            verifier.displayAllStudents();
+
+        } else if (choice == 5) {
+            break;
+
+        } else {
+            Display::printError("Invalid choice. Try again.");
+        }
+    }
+}

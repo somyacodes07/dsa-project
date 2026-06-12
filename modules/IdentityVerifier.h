@@ -23,6 +23,7 @@ public:
     int getTotalStudents();
 
     static void runDemo();
+    static void runInteractive();
 };
 
 #endif

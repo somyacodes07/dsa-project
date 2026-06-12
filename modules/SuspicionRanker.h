@@ -30,6 +30,7 @@ public:
     int getStudentCount();
 
     static void runDemo();
+    static void runInteractive();
 };
 
 #endif

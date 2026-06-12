@@ -20,6 +20,7 @@ public:
     int getActivityCount();
 
     static void runDemo();
+    static void runInteractive();
 };
 
 #endif

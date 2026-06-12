@@ -27,6 +27,7 @@ public:
     int getTotalWords();
 
     static void runDemo();
+    static void runInteractive();
 };
 
 #endif

@@ -2,7 +2,6 @@
 #include "../utils/DisplayHelper.h"
 #include <iostream>
 #include <sstream>
-#include <algorithm>
 
 BannedWordDetector::BannedWordDetector() {
     root = new TrieNode();
@@ -224,4 +223,87 @@ void BannedWordDetector::runDemo() {
     Display::printDoubleSeparator();
     Display::printSuccess("Banned Word Detection Module Demo Complete");
     Display::printDoubleSeparator();
+}
+
+void BannedWordDetector::runInteractive() {
+    Display::printHeader("MODULE 1: Banned Word Detection (Trie)");
+    Display::printInfo("Interactive Mode — You control the Trie");
+    Display::printSeparator();
+
+    BannedWordDetector detector;
+
+    std::vector<std::string> preloaded = {"cheat", "cheating", "answers", "google", "copy", "paste", "hack", "proxy", "leaked", "plagiarism"};
+    for (int i = 0; i < (int)preloaded.size(); i++) {
+        detector.insertWord(preloaded[i]);
+    }
+    Display::printSuccess("Pre-loaded " + std::to_string(preloaded.size()) + " banned words into Trie.");
+
+    int choice = 0;
+    std::string input;
+
+    while (true) {
+        std::cout << std::endl;
+        std::vector<std::string> options = {
+            "Insert a banned word",
+            "Search for a word",
+            "Check prefix (partial typing)",
+            "Scan a sentence for banned words",
+            "Display all banned words",
+            "Back to Main Menu"
+        };
+        Display::printMenu("Banned Word Detector", options);
+        std::cout << "  Enter choice: ";
+        std::cin >> choice;
+
+        if (choice == 1) {
+            std::cout << "  Enter word to ban: ";
+            std::cin >> input;
+            detector.insertWord(input);
+            Display::printSuccess("\"" + input + "\" added to banned list.");
+            Display::printInfo("Total banned words: " + std::to_string(detector.getTotalWords()));
+
+        } else if (choice == 2) {
+            std::cout << "  Enter word to search: ";
+            std::cin >> input;
+            bool found = detector.searchWord(input);
+            if (found) {
+                Display::printWarning("BANNED word detected: \"" + input + "\"");
+            } else {
+                Display::printSuccess("\"" + input + "\" is safe — not in banned list.");
+            }
+
+        } else if (choice == 3) {
+            std::cout << "  Enter prefix to check: ";
+            std::cin >> input;
+            bool hasPrefix = detector.startsWith(input);
+            if (hasPrefix) {
+                Display::printWarning("Suspicious! Banned words starting with \"" + input + "\" exist.");
+            } else {
+                Display::printSuccess("No banned words start with \"" + input + "\".");
+            }
+
+        } else if (choice == 4) {
+            std::cin.ignore();
+            std::cout << "  Enter sentence to scan: ";
+            std::getline(std::cin, input);
+            std::vector<std::string> found = detector.detectBannedWordsInText(input);
+            if (found.empty()) {
+                Display::printSuccess("No banned words found in the text.");
+            } else {
+                Display::printError("ALERT: " + std::to_string(found.size()) + " banned word(s) detected!");
+                for (int i = 0; i < (int)found.size(); i++) {
+                    Display::printWarning("  -> \"" + found[i] + "\"");
+                }
+            }
+
+        } else if (choice == 5) {
+            detector.displayAllBannedWords();
+
+        } else if (choice == 6) {
+            break;
+
+        } else {
+            Display::printError("Invalid choice. Try again.");
+        }
+    }
 }

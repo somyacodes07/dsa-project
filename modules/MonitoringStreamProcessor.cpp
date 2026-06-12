@@ -150,3 +150,70 @@ void MonitoringStreamProcessor::runDemo() {
     Display::printSuccess("Monitoring Stream Processor Module Demo Complete");
     Display::printDoubleSeparator();
 }
+
+void MonitoringStreamProcessor::runInteractive() {
+    Display::printHeader("MODULE 3: Live Monitoring Stream (Queue)");
+    Display::printInfo("Interactive Mode — Add and process monitoring events");
+    Display::printSeparator();
+
+    MonitoringStreamProcessor processor;
+
+    processor.addEvent(MonitorEvent("WEBCAM_FRAME", "10:00:01", "Face detected - 1 person", 1));
+    processor.addEvent(MonitorEvent("FACE_DETECTION", "10:00:07", "Multiple faces detected", 9));
+    processor.addEvent(MonitorEvent("AUDIO_WARNING", "10:00:09", "Voice conversation detected", 8));
+    Display::printSuccess("Pre-loaded 3 monitoring events into queue.");
+
+    int choice = 0;
+    std::string eventType, timestamp, details;
+    int severity;
+
+    while (true) {
+        std::cout << std::endl;
+        std::vector<std::string> options = {
+            "Add a monitoring event",
+            "Process next event (dequeue)",
+            "View all pending events",
+            "Show queue statistics",
+            "Back to Main Menu"
+        };
+        Display::printMenu("Monitoring Stream Processor", options);
+        std::cout << "  Enter choice: ";
+        std::cin >> choice;
+
+        if (choice == 1) {
+            std::cin.ignore();
+            std::cout << "  Enter event type (e.g. WEBCAM_FRAME, TAB_SWITCH, AUDIO_WARNING): ";
+            std::getline(std::cin, eventType);
+            std::cout << "  Enter timestamp (e.g. 10:05:30): ";
+            std::getline(std::cin, timestamp);
+            std::cout << "  Enter details: ";
+            std::getline(std::cin, details);
+            std::cout << "  Enter severity (1-10): ";
+            std::cin >> severity;
+            processor.addEvent(MonitorEvent(eventType, timestamp, details, severity));
+            Display::printSuccess("Event queued: " + eventType + " (Severity: " + std::to_string(severity) + ")");
+
+        } else if (choice == 2) {
+            if (processor.isEmpty()) {
+                Display::printWarning("Queue is empty. No events to process.");
+            } else {
+                MonitorEvent event = processor.processNextEvent();
+                std::string level = (event.severity >= 8) ? "CRITICAL" : (event.severity >= 5) ? "WARNING" : "NORMAL";
+                Display::printSuccess("Processed: " + event.eventType + " | " + event.details + " | Level: " + level);
+            }
+
+        } else if (choice == 3) {
+            processor.showPendingEvents();
+
+        } else if (choice == 4) {
+            Display::printInfo("Pending events: " + std::to_string(processor.getPendingCount()));
+            Display::printInfo("Total processed: " + std::to_string(processor.getTotalProcessed()));
+
+        } else if (choice == 5) {
+            break;
+
+        } else {
+            Display::printError("Invalid choice. Try again.");
+        }
+    }
+}

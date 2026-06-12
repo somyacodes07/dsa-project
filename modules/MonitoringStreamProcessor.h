@@ -20,6 +20,7 @@ public:
     bool isEmpty();
 
     static void runDemo();
+    static void runInteractive();
 };
 
 #endif

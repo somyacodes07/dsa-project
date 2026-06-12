@@ -158,3 +158,60 @@ void ActivityLogger::runDemo() {
     Display::printSuccess("Activity Logger Module Demo Complete");
     Display::printDoubleSeparator();
 }
+
+void ActivityLogger::runInteractive() {
+    Display::printHeader("MODULE 2: Student Browser Activity Logger (Linked List)");
+    Display::printInfo("Interactive Mode — Log and replay student activities");
+    Display::printSeparator();
+
+    ActivityLogger logger;
+
+    logger.addActivity("EXAM_START", "10:00:00", "Student began the exam");
+    logger.addActivity("OPEN_TAB", "10:02:15", "Opened new browser tab");
+    logger.addActivity("SWITCH_TAB", "10:03:10", "Switched to exam tab");
+    Display::printSuccess("Pre-loaded 3 sample activities.");
+
+    int choice = 0;
+    std::string action, timestamp, details;
+
+    while (true) {
+        std::cout << std::endl;
+        std::vector<std::string> options = {
+            "Log a new activity",
+            "Display complete timeline",
+            "Replay all activities",
+            "Show activity count",
+            "Back to Main Menu"
+        };
+        Display::printMenu("Activity Logger", options);
+        std::cout << "  Enter choice: ";
+        std::cin >> choice;
+
+        if (choice == 1) {
+            std::cin.ignore();
+            std::cout << "  Enter action type (e.g. OPEN_TAB, COPY_TEXT, SEARCH_QUERY): ";
+            std::getline(std::cin, action);
+            std::cout << "  Enter timestamp (e.g. 10:05:30): ";
+            std::getline(std::cin, timestamp);
+            std::cout << "  Enter details: ";
+            std::getline(std::cin, details);
+            logger.addActivity(action, timestamp, details);
+            Display::printSuccess("Activity logged: " + action + " at " + timestamp);
+
+        } else if (choice == 2) {
+            logger.displayTimeline();
+
+        } else if (choice == 3) {
+            logger.replayActivities();
+
+        } else if (choice == 4) {
+            Display::printInfo("Total activities: " + std::to_string(logger.getActivityCount()));
+
+        } else if (choice == 5) {
+            break;
+
+        } else {
+            Display::printError("Invalid choice. Try again.");
+        }
+    }
+}

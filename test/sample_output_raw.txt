@@ -1,0 +1,260 @@
+[1m[35m
+  ╔═══════════════════════════════════════════════════════════╗
+  ║                                                           ║
+  ║     ███████╗██╗  ██╗ █████╗ ███╗   ███╗                   ║
+  ║     ██╔════╝╚██╗██╔╝██╔══██╗████╗ ████║                   ║
+  ║     █████╗   ╚███╔╝ ███████║██╔████╔██║                   ║
+  ║     ██╔══╝   ██╔██╗ ██╔══██║██║╚██╔╝██║                   ║
+  ║     ███████╗██╔╝ ██╗██║  ██║██║ ╚═╝ ██║                   ║
+  ║     ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝                   ║
+  ║                                                           ║
+  ║      ██████╗ ██╗   ██╗ █████╗ ██████╗ ██████╗             ║
+  ║     ██╔════╝ ██║   ██║██╔══██╗██╔══██╗██╔══██╗            ║
+  ║     ██║  ███╗██║   ██║███████║██████╔╝██║  ██║            ║
+  ║     ██║   ██║██║   ██║██╔══██║██╔══██╗██║  ██║            ║
+  ║     ╚██████╔╝╚██████╔╝██║  ██║██║  ██║██████╔╝            ║
+  ║      ╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝             ║
+  ║                                                           ║
+  ║     [36mOnline Exam Proctoring Anomaly Flag System[35m            ║
+  ║     [37mVersion 1.0 | DSA-Powered Security[35m                    ║
+  ║                                                           ║
+  ╚═══════════════════════════════════════════════════════════╝
+[0m
+
+[1m[36m╔══════════════════════════════════════════════════════════════╗
+║  ExamGuard — Welcome Screen                                ║
+╚══════════════════════════════════════════════════════════════╝
+[0m
+[36m  [[1m[37m1[0m[36m] [0m[37mStudent Portal (Simulate Exam Taking)[0m
+[36m  [[1m[37m2[0m[36m] [0m[37mAdmin / Proctor Dashboard (Live Control Panel)[0m
+[36m  [[1m[37m3[0m[36m] [0m[37mRun Automated Demo (All Modules Sequential)[0m
+[36m  [[1m[37m4[0m[36m] [0m[37mExit[0m
+
+[36m────────────────────────────────────────────────────────────────[0m
+  [1mSelect your Portal Choice (1-4): [0m
+[1m[36m╔══════════════════════════════════════════════════════════════╗
+║  Student Portal — Welcome                                  ║
+╚══════════════════════════════════════════════════════════════╝
+[0m
+[36m  [[1m[37m1[0m[36m] [0m[37mLog In with Student ID[0m
+[36m  [[1m[37m2[0m[36m] [0m[37mRegister as a New Student[0m
+[36m  [[1m[37m3[0m[36m] [0m[37mBack to Main Menu[0m
+
+[36m────────────────────────────────────────────────────────────────[0m
+  [1mEnter choice (1-3): [0m  Enter your Student ID or Registration Number: [32m[1m  ✓ [0m[32mAuthentication Successful! Welcome, Aarav Sharma[0m
+[34m  ℹ Your exam session is now ACTIVE and being monitored by ExamGuard.[0m
+[36m════════════════════════════════════════════════════════════════[0m
+
+[1m[36m╔══════════════════════════════════════════════════════════════╗
+║  Exam Session: Aarav Sharma (STU001)                         ║
+╚══════════════════════════════════════════════════════════════╝
+[0m
+[36m  [[1m[37m1[0m[36m] [0m[37mType Exam Answer (Restricted Text Entry)[0m
+[36m  [[1m[37m2[0m[36m] [0m[37mSimulate Clipboard Paste (Copy-Paste Detector)[0m
+[36m  [[1m[37m3[0m[36m] [0m[37mSimulate Tab Switch (Window Focus Loss)[0m
+[36m  [[1m[37m4[0m[36m] [0m[37mSimulate Hardware Anomaly (Camera/Mic Offline)[0m
+[36m  [[1m[37m5[0m[36m] [0m[37mView Active Session Status & Activity Log[0m
+[36m  [[1m[37m6[0m[36m] [0m[37mTest Exam Server Network Connection Path[0m
+[36m  [[1m[37m7[0m[36m] [0m[37mSubmit Exam and End Session[0m
+[36m  [[1m[37m8[0m[36m] [0m[37mLog Out without Submitting[0m
+
+[36m────────────────────────────────────────────────────────────────[0m
+  [1mEnter session action (1-8): [0m
+  [QUESTION] Explain what a Stack is and its applications.
+  Your Answer: [31m[1m  ✗ [0m[31mALERT: Restricted language detected in your answer![0m
+[33m[1m  ⚠ [0m[33m  -> Flagged word: "cheat"[0m
+  [33m↑ Aarav Sharma: 15 → 35 (+20 for Banned word: cheat)[0m
+[33m[1m  ⚠ [0m[33m  -> Flagged word: "google"[0m
+  [33m↑ Aarav Sharma: 35 → 55 (+20 for Banned word: google)[0m
+
+[1m[36m╔══════════════════════════════════════════════════════════════╗
+║  Exam Session: Aarav Sharma (STU001)                         ║
+╚══════════════════════════════════════════════════════════════╝
+[0m
+[36m  [[1m[37m1[0m[36m] [0m[37mType Exam Answer (Restricted Text Entry)[0m
+[36m  [[1m[37m2[0m[36m] [0m[37mSimulate Clipboard Paste (Copy-Paste Detector)[0m
+[36m  [[1m[37m3[0m[36m] [0m[37mSimulate Tab Switch (Window Focus Loss)[0m
+[36m  [[1m[37m4[0m[36m] [0m[37mSimulate Hardware Anomaly (Camera/Mic Offline)[0m
+[36m  [[1m[37m5[0m[36m] [0m[37mView Active Session Status & Activity Log[0m
+[36m  [[1m[37m6[0m[36m] [0m[37mTest Exam Server Network Connection Path[0m
+[36m  [[1m[37m7[0m[36m] [0m[37mSubmit Exam and End Session[0m
+[36m  [[1m[37m8[0m[36m] [0m[37mLog Out without Submitting[0m
+
+[36m────────────────────────────────────────────────────────────────[0m
+  [1mEnter session action (1-8): [0m[33m[1m  ⚠ [0m[33m[Simulated focus loss] Tab switched away from exam screen![0m
+  [33m↑ Aarav Sharma: 55 → 70 (+15 for Tab switch detected)[0m
+
+[1m[36m╔══════════════════════════════════════════════════════════════╗
+║  Exam Session: Aarav Sharma (STU001)                         ║
+╚══════════════════════════════════════════════════════════════╝
+[0m
+[36m  [[1m[37m1[0m[36m] [0m[37mType Exam Answer (Restricted Text Entry)[0m
+[36m  [[1m[37m2[0m[36m] [0m[37mSimulate Clipboard Paste (Copy-Paste Detector)[0m
+[36m  [[1m[37m3[0m[36m] [0m[37mSimulate Tab Switch (Window Focus Loss)[0m
+[36m  [[1m[37m4[0m[36m] [0m[37mSimulate Hardware Anomaly (Camera/Mic Offline)[0m
+[36m  [[1m[37m5[0m[36m] [0m[37mView Active Session Status & Activity Log[0m
+[36m  [[1m[37m6[0m[36m] [0m[37mTest Exam Server Network Connection Path[0m
+[36m  [[1m[37m7[0m[36m] [0m[37mSubmit Exam and End Session[0m
+[36m  [[1m[37m8[0m[36m] [0m[37mLog Out without Submitting[0m
+
+[36m────────────────────────────────────────────────────────────────[0m
+  [1mEnter session action (1-8): [0m
+[1m[33m┌──────────────────────────────────────────────────────────────┐
+│  ACTIVE EXAM SESSION STATUS                                  │
+└──────────────────────────────────────────────────────────────┘
+[0m  Student Name:   Aarav Sharma
+  Student ID:     STU001
+  Registration:   REG2024001
+  Email:          aarav@university.edu
+  Logged Action Count: 4 events
+  Check-in Status: ACTIVE
+[36m────────────────────────────────────────────────────────────────[0m
+
+[1m[33m┌──────────────────────────────────────────────────────────────┐
+│  Complete Activity Timeline                                  │
+└──────────────────────────────────────────────────────────────┘
+[0m    ├─ [1m[36m[1][0m [33m18:47:21[0m │ [1m[37mSession Started[0m → Student logged into ExamGuard
+    ├─ [1m[36m[2][0m [33m18:47:21[0m │ [1m[37mBanned Word Warning[0m → Typed banned word: cheat
+    ├─ [1m[36m[3][0m [33m18:47:21[0m │ [1m[37mBanned Word Warning[0m → Typed banned word: google
+    └─ [1m[36m[4][0m [33m18:47:21[0m │ [1m[37mTab Switch Alert[0m → Window lost focus / browser tab switched
+
+[34m  ℹ Total activities: 4[0m
+
+[1m[36m╔══════════════════════════════════════════════════════════════╗
+║  Exam Session: Aarav Sharma (STU001)                         ║
+╚══════════════════════════════════════════════════════════════╝
+[0m
+[36m  [[1m[37m1[0m[36m] [0m[37mType Exam Answer (Restricted Text Entry)[0m
+[36m  [[1m[37m2[0m[36m] [0m[37mSimulate Clipboard Paste (Copy-Paste Detector)[0m
+[36m  [[1m[37m3[0m[36m] [0m[37mSimulate Tab Switch (Window Focus Loss)[0m
+[36m  [[1m[37m4[0m[36m] [0m[37mSimulate Hardware Anomaly (Camera/Mic Offline)[0m
+[36m  [[1m[37m5[0m[36m] [0m[37mView Active Session Status & Activity Log[0m
+[36m  [[1m[37m6[0m[36m] [0m[37mTest Exam Server Network Connection Path[0m
+[36m  [[1m[37m7[0m[36m] [0m[37mSubmit Exam and End Session[0m
+[36m  [[1m[37m8[0m[36m] [0m[37mLog Out without Submitting[0m
+
+[36m────────────────────────────────────────────────────────────────[0m
+  [1mEnter session action (1-8): [0m
+[1m[36m╔══════════════════════════════════════════════════════════════╗
+║  SUBMITTING EXAM                                             ║
+╚══════════════════════════════════════════════════════════════╝
+[0m  [32m✓[0m Assigned [1mEXAM_STU001[0m (Aarav Sharma) → [36mDr. Mehta[0m (Load: 1)
+[32m[1m  ✓ [0m[32mExam submitted successfully![0m
+[34m  ℹ Closing exam session. Thank you.[0m
+
+[1m[36m╔══════════════════════════════════════════════════════════════╗
+║  Student Portal — Welcome                                  ║
+╚══════════════════════════════════════════════════════════════╝
+[0m
+[36m  [[1m[37m1[0m[36m] [0m[37mLog In with Student ID[0m
+[36m  [[1m[37m2[0m[36m] [0m[37mRegister as a New Student[0m
+[36m  [[1m[37m3[0m[36m] [0m[37mBack to Main Menu[0m
+
+[36m────────────────────────────────────────────────────────────────[0m
+  [1mEnter choice (1-3): [0m
+[1m[36m╔══════════════════════════════════════════════════════════════╗
+║  ExamGuard — Welcome Screen                                ║
+╚══════════════════════════════════════════════════════════════╝
+[0m
+[36m  [[1m[37m1[0m[36m] [0m[37mStudent Portal (Simulate Exam Taking)[0m
+[36m  [[1m[37m2[0m[36m] [0m[37mAdmin / Proctor Dashboard (Live Control Panel)[0m
+[36m  [[1m[37m3[0m[36m] [0m[37mRun Automated Demo (All Modules Sequential)[0m
+[36m  [[1m[37m4[0m[36m] [0m[37mExit[0m
+
+[36m────────────────────────────────────────────────────────────────[0m
+  [1mSelect your Portal Choice (1-4): [0m
+[1m[36m╔══════════════════════════════════════════════════════════════╗
+║  ADMIN / PROCTOR SIGN-IN                                     ║
+╚══════════════════════════════════════════════════════════════╝
+[0m  Username:   Password: [32m[1m  ✓ [0m[32mWelcome, Dr. Rajesh Kumar (Administrator)![0m
+[36m════════════════════════════════════════════════════════════════[0m
+
+[1m[36m╔══════════════════════════════════════════════════════════════╗
+║  Proctor Dashboard: Dr. Rajesh Kumar                         ║
+╚══════════════════════════════════════════════════════════════╝
+[0m
+[36m  [[1m[37m1[0m[36m] [0m[37mView Live Student Suspicion Heap (Max-Heap)[0m
+[36m  [[1m[37m2[0m[36m] [0m[37mProcess Next Live Monitor Alert (FIFO Queue)[0m
+[36m  [[1m[37m3[0m[36m] [0m[37mInspect IP Sharing Networks & Proxy Clusters (Graph)[0m
+[36m  [[1m[37m4[0m[36m] [0m[37mReview Grader Workload Distribution (Min-Heap)[0m
+[36m  [[1m[37m5[0m[36m] [0m[37mConfigure Individual Modules (Interactive Panels)[0m
+[36m  [[1m[37m6[0m[36m] [0m[37mLog Out[0m
+
+[36m────────────────────────────────────────────────────────────────[0m
+  [1mEnter choice (1-6): [0m
+[1m[33m┌──────────────────────────────────────────────────────────────┐
+│  Suspicion Ranking (Most Suspicious First)                   │
+└──────────────────────────────────────────────────────────────┘
+[0m
+  [33m[1m#1 Aarav Sharma       │ STU001 │ Score: 70  │ [HIGH][0m
+     [33m██████████████[0m
+  [34m[1m#2 Vikram Singh       │ STU005 │ Score: 45  │ [MEDIUM][0m
+     [34m█████████[0m
+  [34m[1m#3 Rahul Kumar        │ STU003 │ Score: 30  │ [MEDIUM][0m
+     [34m██████[0m
+  [32m[1m#4 Sneha Gupta        │ STU004 │ Score: 10  │ [LOW][0m
+     [32m██[0m
+  [32m[1m#5 Priya Patel        │ STU002 │ Score: 5   │ [LOW][0m
+     [32m█[0m
+
+
+[1m[36m╔══════════════════════════════════════════════════════════════╗
+║  Proctor Dashboard: Dr. Rajesh Kumar                         ║
+╚══════════════════════════════════════════════════════════════╝
+[0m
+[36m  [[1m[37m1[0m[36m] [0m[37mView Live Student Suspicion Heap (Max-Heap)[0m
+[36m  [[1m[37m2[0m[36m] [0m[37mProcess Next Live Monitor Alert (FIFO Queue)[0m
+[36m  [[1m[37m3[0m[36m] [0m[37mInspect IP Sharing Networks & Proxy Clusters (Graph)[0m
+[36m  [[1m[37m4[0m[36m] [0m[37mReview Grader Workload Distribution (Min-Heap)[0m
+[36m  [[1m[37m5[0m[36m] [0m[37mConfigure Individual Modules (Interactive Panels)[0m
+[36m  [[1m[37m6[0m[36m] [0m[37mLog Out[0m
+
+[36m────────────────────────────────────────────────────────────────[0m
+  [1mEnter choice (1-6): [0m
+[1m[33m┌──────────────────────────────────────────────────────────────┐
+│  Grader Workload Distribution                                │
+└──────────────────────────────────────────────────────────────┘
+[0m  Prof. Iyer         │ GRD002 │ Load: 0  │ [32m[0m
+  Prof. Nair         │ GRD004 │ Load: 0  │ [32m[0m
+  Dr. Kapoor         │ GRD003 │ Load: 0  │ [32m[0m
+  Dr. Mehta          │ GRD001 │ Load: 1  │ [32m████[0m
+
+[36m────────────────────────────────────────────────────────────────[0m
+
+[1m[33m┌──────────────────────────────────────────────────────────────┐
+│  Assignment History                                          │
+└──────────────────────────────────────────────────────────────┘
+[0m  1. EXAM_STU001 (Aarav Sharma) → Dr. Mehta [Load: 0 → 1]
+
+
+[1m[36m╔══════════════════════════════════════════════════════════════╗
+║  Proctor Dashboard: Dr. Rajesh Kumar                         ║
+╚══════════════════════════════════════════════════════════════╝
+[0m
+[36m  [[1m[37m1[0m[36m] [0m[37mView Live Student Suspicion Heap (Max-Heap)[0m
+[36m  [[1m[37m2[0m[36m] [0m[37mProcess Next Live Monitor Alert (FIFO Queue)[0m
+[36m  [[1m[37m3[0m[36m] [0m[37mInspect IP Sharing Networks & Proxy Clusters (Graph)[0m
+[36m  [[1m[37m4[0m[36m] [0m[37mReview Grader Workload Distribution (Min-Heap)[0m
+[36m  [[1m[37m5[0m[36m] [0m[37mConfigure Individual Modules (Interactive Panels)[0m
+[36m  [[1m[37m6[0m[36m] [0m[37mLog Out[0m
+
+[36m────────────────────────────────────────────────────────────────[0m
+  [1mEnter choice (1-6): [0m[32m[1m  ✓ [0m[32mLogged out of Proctor Dashboard successfully.[0m
+
+[1m[36m╔══════════════════════════════════════════════════════════════╗
+║  ExamGuard — Welcome Screen                                ║
+╚══════════════════════════════════════════════════════════════╝
+[0m
+[36m  [[1m[37m1[0m[36m] [0m[37mStudent Portal (Simulate Exam Taking)[0m
+[36m  [[1m[37m2[0m[36m] [0m[37mAdmin / Proctor Dashboard (Live Control Panel)[0m
+[36m  [[1m[37m3[0m[36m] [0m[37mRun Automated Demo (All Modules Sequential)[0m
+[36m  [[1m[37m4[0m[36m] [0m[37mExit[0m
+
+[36m────────────────────────────────────────────────────────────────[0m
+  [1mSelect your Portal Choice (1-4): [0m
+[1m[36m╔══════════════════════════════════════════════════════════════╗
+║  Goodbye!                                                    ║
+╚══════════════════════════════════════════════════════════════╝
+[0m[32m[1m  ✓ [0m[32mThank you for using ExamGuard.[0m
+[34m  ℹ Online Exam Proctoring Anomaly Flag System v1.0[0m
+[36m════════════════════════════════════════════════════════════════[0m

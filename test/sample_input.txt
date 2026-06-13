@@ -1,0 +1,16 @@
+1
+1
+STU001
+1
+A stack is a LIFO data structure. Applications include function calls, backtracking, and undo features. However, do not cheat or search on google.
+3
+5
+7
+3
+2
+admin
+examguard2026
+1
+4
+6
+4

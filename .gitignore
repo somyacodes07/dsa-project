@@ -13,3 +13,6 @@ ExamGuard
 
 # Build artifacts
 *.dSYM/
+
+test/generate_pdf.py
+test/generate_terminal_html.py

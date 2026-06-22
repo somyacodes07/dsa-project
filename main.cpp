@@ -9,7 +9,6 @@
 #include "models/Admin.h"
 #include "models/Student.h"
 #include "models/MonitorEvent.h"
-#include "models/Grader.h"
 #include "modules/BannedWordDetector.h"
 #include "modules/ActivityLogger.h"
 #include "modules/MonitoringStreamProcessor.h"
